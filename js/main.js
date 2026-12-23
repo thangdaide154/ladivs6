@@ -71,7 +71,7 @@
       return '';
     };
 
-    const host = window.location.hostname || 'rowantovs6';
+    const host = window.location.hostname || 'vs6.rowanto.online';
     const utmSource = pick(['ladipage', 'ladi_source', 'nguon_ladi', 'utm_source', 'source']);
     const hasFbclid = qp.has('fbclid');
     const hasTtclid = qp.has('ttclid');
