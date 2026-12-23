@@ -584,6 +584,7 @@
         submitBtn.disabled = false;
         submitBtn.textContent = 'HOÀN TẤT ĐẶT HÀNG NGAY →';
       }
+      syncDynamicCTAPrices();
     });
   }
 
@@ -687,12 +688,81 @@
   const priceEcoFinal = document.getElementById('price-eco-final');
   const priceEcoOld = document.getElementById('price-eco-old');
   const priceEcoBadge = document.getElementById('price-eco-badge');
+  const stickyCtaBtn = document.getElementById('sticky-cta-btn');
+  const pinnedStockPrice = document.getElementById('pinned-stock-price');
+  const headerPromoText = document.getElementById('header-promo-text');
+  const heroPriceFinal = document.getElementById('hero-price-final');
+  const heroEcoPrice = document.getElementById('hero-eco-price');
+  const heroCtaText = document.getElementById('hero-cta-text');
 
   let activeLixiPrize = null;
   let isPickingEnvelope = false;
 
   function formatVND(amount) {
     return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
+  }
+
+  function formatShortK(amount) {
+    const k = Math.round(amount / 1000);
+    return k.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'K';
+  }
+
+  function syncDynamicCTAPrices() {
+    const basePro = 2350000;
+    const baseEco = 2250000;
+    const discount = activeLixiPrize && activeLixiPrize.discount > 0 ? activeLixiPrize.discount : 0;
+    const isFreeship = Boolean(activeLixiPrize && activeLixiPrize.isFreeship);
+
+    const finalPro = Math.max(0, basePro - discount);
+    const finalEco = Math.max(0, baseEco - discount);
+
+    const selectedRadio = form ? form.querySelector('input[name="package"]:checked') : null;
+    const pkgKey = selectedRadio ? selectedRadio.getAttribute('data-pkg-key') : 'pro';
+
+    if (stickyCtaBtn) {
+      if (pkgKey === 'eco') {
+        stickyCtaBtn.textContent = isFreeship
+          ? `VS6 ECO ${formatShortK(finalEco)} • FREESHIP 0Đ`
+          : `VS6 ECO CHỈ ${formatShortK(finalEco)} • 5 PHỤ KIỆN`;
+      } else {
+        stickyCtaBtn.textContent = isFreeship
+          ? `VS6 PRO ${formatShortK(finalPro)} • FREESHIP 0Đ`
+          : `VS6 PRO CHỈ ${formatShortK(finalPro)} • 9 PHỤ KIỆN`;
+      }
+    }
+
+    if (pinnedStockPrice) {
+      pinnedStockPrice.textContent = formatShortK(finalPro);
+    }
+    if (headerPromoText) {
+      headerPromoText.textContent = isFreeship
+        ? `VS6 Pro ${formatShortK(finalPro)} • Freeship 0đ`
+        : `VS6 Pro ${formatShortK(finalPro)} • 9 Phụ Kiện`;
+    }
+    if (heroPriceFinal) {
+      heroPriceFinal.textContent = formatVND(finalPro);
+    }
+    if (heroEcoPrice) {
+      heroEcoPrice.textContent = `• Bản Eco ${formatShortK(finalEco)}`;
+    }
+    if (heroCtaText) {
+      heroCtaText.textContent = isFreeship
+        ? `ĐẶT NGAY VS6 PRO – ${formatVND(finalPro).toUpperCase()} + FREESHIP`
+        : `ĐẶT NGAY VS6 PRO – CHỈ ${formatVND(finalPro).toUpperCase()}`;
+    }
+    if (submitBtn && !submitBtn.disabled) {
+      if (pkgKey === 'consult') {
+        submitBtn.textContent = 'ĐĂNG KÝ NHẬN TƯ VẤN MIỄN PHÍ →';
+      } else {
+        const activePrice = pkgKey === 'eco' ? finalEco : finalPro;
+        submitBtn.textContent =
+          discount > 0
+            ? `HOÀN TẤT ĐẶT HÀNG — CHỈ ${formatVND(activePrice).toUpperCase()} →`
+            : isFreeship
+              ? `HOÀN TẤT ĐẶT HÀNG — FREESHIP 0Đ →`
+              : 'HOÀN TẤT ĐẶT HÀNG NGAY →';
+      }
+    }
   }
 
   function pickWeightedPrize() {
@@ -770,6 +840,8 @@
         priceEcoBadge.classList.remove('hidden');
       }
     }
+
+    syncDynamicCTAPrices();
   }
 
   function showLixiResult(prize, withConfetti) {
@@ -933,6 +1005,19 @@
       }
     }, LIXI_TRIGGER_DELAY_MS);
   }
+
+  // Keep sticky bottom CTA & submit button synced when customer switches package radio
+  if (form) {
+    form.querySelectorAll('input[name="package"]').forEach((radio) => {
+      radio.addEventListener('change', syncDynamicCTAPrices);
+    });
+  }
+  packageTriggerLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      setTimeout(syncDynamicCTAPrices, 0);
+    });
+  });
+  syncDynamicCTAPrices();
   // -------------------------------------------------------------------------
   // 9. SECRET ADMIN MODAL (F2 trên Desktop hoặc chạm 5 lần logo chân trang)
   // -------------------------------------------------------------------------

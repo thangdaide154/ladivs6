@@ -254,7 +254,7 @@
           <span class="shrink-0 bg-gradient-to-r from-sky-500 to-blue-600 text-white text-[9.5px] font-black uppercase px-2 py-0.5 rounded-full animate-pulse-soft tracking-wider border border-cyan-300/40">
             PRO 2027
           </span>
-          <p class="text-[11px] font-bold text-slate-100 truncate">
+          <p id="header-promo-text" class="text-[11px] font-bold text-slate-100 truncate">
             VS6 Pro 2.350K • 9 Phụ Kiện
           </p>
         </div>
@@ -271,7 +271,7 @@
               <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-300 opacity-80"></span>
               <span class="relative inline-flex rounded-full h-2 w-2 bg-amber-300"></span>
             </span>
-            <span class="truncate">Chỉ còn <span class="stock-count-pill inline-flex items-center justify-center bg-[#071124] border border-amber-300/70 text-amber-200 font-black px-1.5 py-0.2 rounded text-[11px] tabular-nums shadow-sm">7</span> suất VS6 Pro <span class="text-amber-200 font-black">2.350K</span></span>
+            <span class="truncate">Chỉ còn <span class="stock-count-pill inline-flex items-center justify-center bg-[#071124] border border-amber-300/70 text-amber-200 font-black px-1.5 py-0.2 rounded text-[11px] tabular-nums shadow-sm">7</span> suất VS6 Pro <span id="pinned-stock-price" class="text-amber-200 font-black">2.350K</span></span>
           </div>
           <a href="#order-section" class="shrink-0 bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 border border-amber-100 text-[#7F1D1D] text-[10.5px] font-black px-2.5 py-1 rounded-lg shadow-sm active:scale-[0.97]">
             Giữ Suất
@@ -372,12 +372,12 @@
         <div class="flex items-end justify-between gap-2">
           <div>
             <div class="flex items-baseline gap-1.5">
-              <span class="text-[25px] font-black text-rose-600 tracking-tight leading-none whitespace-nowrap">2.350.000đ</span>
+              <span id="hero-price-final" class="text-[25px] font-black text-rose-600 tracking-tight leading-none whitespace-nowrap">2.350.000đ</span>
               <span class="text-[11.5px] text-slate-500 font-semibold whitespace-nowrap">/bộ Pro</span>
             </div>
             <p class="text-[11px] text-slate-500 mt-1 flex flex-wrap items-center gap-x-1.5">
-              <span>Giá gốc: <span class="line-through font-semibold">3.250.000đ</span></span>
-              <span class="text-sky-700 font-bold whitespace-nowrap">• Bản Eco 2.250K</span>
+              <span>Giá gốc: <span id="hero-price-old" class="line-through font-semibold">3.250.000đ</span></span>
+              <span id="hero-eco-price" class="text-sky-700 font-bold whitespace-nowrap">• Bản Eco 2.250K</span>
             </p>
           </div>
           <div class="text-right shrink-0">
@@ -389,11 +389,12 @@
         </div>
 
         <a
+          id="hero-cta-btn"
           href="#order-section"
           data-select-package="pro"
           class="btn-shimmer w-full py-3.5 rounded-xl bg-gradient-to-r from-[#0284C7] via-[#1D4ED8] to-[#0EA5E9] border border-cyan-300/40 text-white font-black text-[13.5px] uppercase tracking-wide shadow-[0_10px_26px_rgba(29,78,216,0.38)] flex items-center justify-center gap-1.5 active:scale-[0.98] transition"
         >
-          <span>ĐẶT NGAY VS6 PRO – CHỈ 2.350.000Đ</span>
+          <span id="hero-cta-text">ĐẶT NGAY VS6 PRO – CHỈ 2.350.000Đ</span>
           <span>→</span>
         </a>
       </div>
@@ -1458,6 +1459,7 @@
         <span>Gọi Tư Vấn</span>
       </a>
       <a
+        id="sticky-cta-btn"
         href="#order-section"
         data-select-package="pro"
         class="btn-shimmer flex-1 py-3 rounded-xl bg-gradient-to-r from-[#DC2626] via-[#E11D48] to-[#B91C1C] border border-rose-300/50 text-white font-black text-[12.5px] text-center uppercase shadow-[0_6px_22px_rgba(225,29,72,0.48)] active:scale-[0.98] transition"
